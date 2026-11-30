@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "author": "Antigravity",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-aitewinrobot-esp32c3-supermini",
+      "id": "esp",
+      "top": 20,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -170,
+      "left": -80,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-ds1307",
+      "id": "rtc",
+      "top": -170,
+      "left": 130,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": -80,
+      "left": 190,
+      "attrs": {
+        "volume": "0.5"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "battPot",
+      "top": 80,
+      "left": 190,
+      "attrs": {
+        "value": "75"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnUp",
+      "top": 220,
+      "left": -130,
+      "attrs": {
+        "color": "blue",
+        "label": "UP"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnSelect",
+      "top": 220,
+      "left": -40,
+      "attrs": {
+        "color": "green",
+        "label": "SEL"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnDown",
+      "top": 220,
+      "left": 50,
+      "attrs": {
+        "color": "red",
+        "label": "DOWN"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnTouch",
+      "top": 220,
+      "left": 140,
+      "attrs": {
+        "color": "yellow",
+        "label": "TOUCH"
+      }
+    }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+
+    ["oled:GND", "esp:GND",  "black", ["v-10","h-60","v210"]],
+    ["oled:VCC", "esp:3V3",  "red",   ["v-20","h-70","v220"]],
+    ["oled:SDA", "esp:6",    "cyan",  ["v10", "h-90","v200"]],
+    ["oled:SCL", "esp:7",    "blue",  ["v20","h-100","v200"]],
+
+    ["rtc:GND",  "esp:GND",  "black", ["v10","h-120","v180"]],
+    ["rtc:5V",   "esp:5V",   "red",   ["v20","h-130","v185"]],
+    ["rtc:SDA",  "esp:6",    "cyan",  ["v10","h-200","v180"]],
+    ["rtc:SCL",  "esp:7",    "blue",  ["v20","h-210","v180"]],
+
+    ["buzzer:1", "esp:GND",  "black", ["v10","h-120"]],
+    ["buzzer:2", "esp:1",    "orange",["v10","h-240","v90"]],
+
+    ["battPot:GND", "esp:GND", "black", ["v10","h-120"]],
+    ["battPot:VCC", "esp:3V3", "red",   ["v20","h-230","v-100"]],
+    ["battPot:SIG", "esp:0",   "purple",["v10","h-250","v-30"]],
+
+    ["btnUp:1.l",     "esp:3",   "blue",  ["h0","v-30"]],
+    ["btnUp:2.l",     "esp:GND", "black", ["h0","v-15"]],
+
+    ["btnSelect:1.l", "esp:4",   "green", ["h0","v-30"]],
+    ["btnSelect:2.l", "esp:GND", "black", ["h0","v-15"]],
+
+    ["btnDown:1.l",   "esp:5",   "red",   ["h0","v-30"]],
+    ["btnDown:2.l",   "esp:GND", "black", ["h0","v-15"]],
+
+    ["btnTouch:1.l",  "esp:10",  "gold",  ["h0","v-40","h-60"]],
+    ["btnTouch:2.l",  "esp:GND", "black", ["h0","v-15"]]
+  ],
+  "dependencies": {}
+}
