@@ -1,12 +1,19 @@
-# ESP32-C3 Super Mini Smartwatch
+# ESP32-C3 Super Mini Smartwatch v2.0
 
-A fully-featured DIY smartwatch simulation built on the **ESP32-C3 Super Mini** — running live in the browser via Velxio.
+A fully-featured DIY smartwatch simulation built on the **ESP32-C3 Super Mini** — running live in the browser via Velxio with **MicroSD card storage** and a **Capacitive Touch Sensor (OK/Enter)**.
 
 ## 🔴 Live Simulation
 
 > **▶ [Open Live Simulation on Velxio](https://velxio.dev/project/d0a07f90-8ff8-46ab-bccc-09266cdaf31e)**
 
-No hardware needed — click the link, hit **Run**, and the smartwatch boots instantly in your browser.
+No hardware needed — click the link, hit **Run**, and the smartwatch boots instantly in your browser!
+
+---
+
+## What's New in v2.0
+
+- 💾 **MicroSD Card Storage (SPI)**: Formatted storage screen showing Total, Used, and Free space with usage bar. Auto-logs gameplay events, high scores, and boot times to `/watch_log.txt`.
+- 👆 **TTP223 Touch Sensor (OK/Enter)**: Dedicated touch input configured on GPIO10 as the primary confirm/select button.
 
 ---
 
@@ -15,51 +22,44 @@ No hardware needed — click the link, hit **Run**, and the smartwatch boots ins
 | Feature | Details |
 |---|---|
 | ⏱ Clock | DS1307 RTC with 12H/24H toggle, NTP Wi-Fi sync |
+| 💾 Storage | Live MicroSD card usage monitor & event logging |
 | 🎵 Music Player | 3 chiptune tracks with animated visualizer |
-| 🎮 Snake | Classic snake game on the OLED |
-| ⚡ Reaction Test | Measure your reaction time in ms |
-| 🎲 Digital Dice | Animated dice roller |
-| 📶 Wi-Fi | Connects to Wokwi-GUEST, syncs time via NTP |
-| 🔵 Bluetooth LE | BLE companion display (simulated via Serial) |
-| 🔋 Battery Monitor | Live ADC voltage/percentage via potentiometer |
-| ⚙️ Settings | 12H/24H, sound on/off, screen sleep timeout |
-| 💤 Screen Sleep | Auto-sleep + wake on any button press |
+| 🎮 Snake | Classic snake game with score logging |
+| ⚡ Reaction Test | Measure reaction time in ms & record personal bests |
+| 🎲 Digital Dice | Animated 3D-styled pip dice roller |
+| 📶 Wi-Fi | Connects to network, syncs RTC time via NTP |
+| 🔵 Bluetooth LE | BLE companion interface (simulated via Serial) |
+| 🔋 Battery Monitor | Live ADC voltage/percentage via potentiometer/divider |
+| ⚙️ Settings | 12H/24H toggle, sound on/off, screen sleep timeout |
+| 💤 Screen Sleep | Auto-sleep + wake on touch or any button press |
 
 ---
 
-## Hardware / Simulation Components
+## Hardware / Simulation Pinout
 
-| Component | Pin |
-|---|---|
-| SSD1306 OLED 128×64 (I2C, 0x3C) | SDA=GPIO6, SCL=GPIO7 |
-| DS1307 RTC (I2C, 0x68) | SDA=GPIO6, SCL=GPIO7 |
-| Piezo Buzzer | GPIO1 |
-| Potentiometer (battery sim) | GPIO0 (ADC) |
-| Button UP / BACK (blue) | GPIO3 |
-| Button SELECT / OK (green) | GPIO4 |
-| Button DOWN (red) | GPIO5 |
-| Button TOUCH / WAKE (yellow) | GPIO10 |
+| Component | ESP32-C3 Super Mini Pin | Notes |
+|---|---|---|
+| SSD1306 OLED (128×64) | SDA=`GPIO6`, SCL=`GPIO7` | I2C (0x3C) |
+| DS1307 RTC | SDA=`GPIO6`, SCL=`GPIO7` | I2C (0x68) |
+| MicroSD Card Module | CS=`GPIO2`, MOSI=`GPIO8`, MISO=`GPIO20`, SCK=`GPIO21` | SPI Bus |
+| TTP223 Touch Sensor | `GPIO10` | Primary **OK / ENTER** button |
+| Piezo Buzzer | `GPIO1` | Tones & audio alerts |
+| Battery Monitor (Pot) | `GPIO0` (ADC) | Simulates 3.0V–4.2V Li-Po level |
+| Button UP / BACK | `GPIO3` | Pullup to GND |
+| Button SELECT / RIGHT | `GPIO4` | Pullup to GND |
+| Button DOWN | `GPIO5` | Pullup to GND |
 
 ---
 
 ## Controls
 
-| Button | Action |
+| Input | Action |
 |---|---|
-| **SELECT** or **TOUCH** | Open menu / confirm |
-| **UP** | Scroll up / go back |
-| **DOWN** | Scroll down / next |
-| **Snake** | UP=↑ DOWN=↓ TOUCH=← SELECT=→ |
-
----
-
-## Project Files
-
-| File | Description |
-|---|---|
-| `sketch.ino` | Full Arduino C++ firmware |
-| `diagram.json` | Wokwi circuit diagram (ESP32-C3 Super Mini) |
-| `libraries.txt` | Required Arduino libraries |
+| **TOUCH SENSOR** | **OK / Enter / Confirm / Wake Screen** |
+| **UP** | Scroll Up / Back |
+| **DOWN** | Scroll Down / Next |
+| **SELECT** | Secondary Enter / Right (Snake) |
+| **Snake Game** | UP = ↑, DOWN = ↓, TOUCH = ←, SELECT = → |
 
 ---
 
@@ -69,25 +69,11 @@ No hardware needed — click the link, hit **Run**, and the smartwatch boots ins
 Adafruit SSD1306
 Adafruit GFX Library
 RTClib
+SD (ESP32 Built-in)
+SPI (ESP32 Built-in)
+Wire (ESP32 Built-in)
+WiFi (ESP32 Built-in)
 ```
-
----
-
-## Run Locally (Wokwi CLI or Arduino IDE)
-
-1. Install the libraries above via Arduino Library Manager
-2. Open `sketch.ino` in Arduino IDE
-3. Set board to **ESP32C3 Dev Module** (or Super Mini variant)
-4. Enable **USB CDC On Boot**
-5. Flash and run!
-
----
-
-## Simulated on
-
-[![Velxio](https://img.shields.io/badge/Velxio-Live%20Simulation-blue?style=for-the-badge)](https://velxio.dev/project/d0a07f90-8ff8-46ab-bccc-09266cdaf31e)
-[![ESP32-C3](https://img.shields.io/badge/ESP32--C3-Super%20Mini-red?style=for-the-badge)](https://www.espressif.com/en/products/socs/esp32-c3)
-[![Arduino](https://img.shields.io/badge/Arduino-C%2B%2B-teal?style=for-the-badge&logo=arduino)](https://arduino.cc)
 
 ---
 
