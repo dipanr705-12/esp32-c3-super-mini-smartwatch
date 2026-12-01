@@ -90,4 +90,3 @@ WiFi (ESP32 Built-in)
 
 ---
 
-*Built with Antigravity AI · Velxio Simulation · ESP32-C3 Super Mini*
