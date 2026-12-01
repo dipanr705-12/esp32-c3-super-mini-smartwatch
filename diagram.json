@@ -83,6 +83,13 @@
         "color": "yellow",
         "label": "TOUCH"
       }
+    },
+    {
+      "type": "wokwi-microsd-card",
+      "id": "sd",
+      "top": -118,
+      "left": -260,
+      "attrs": {}
     }
   ],
   "connections": [
@@ -116,7 +123,14 @@
     ["btnDown:2.l",   "esp:GND", "black", ["h0","v-15"]],
 
     ["btnTouch:1.l",  "esp:10",  "gold",  ["h0","v-40","h-60"]],
-    ["btnTouch:2.l",  "esp:GND", "black", ["h0","v-15"]]
+    ["btnTouch:2.l",  "esp:GND", "black", ["h0","v-15"]],
+
+    ["sd:GND", "esp:GND",  "black",  ["h0"]],
+    ["sd:VCC", "esp:3V3",  "red",    ["h0"]],
+    ["sd:CS",  "esp:2",    "green",  ["h0"]],
+    ["sd:DI",  "esp:8",    "green",  ["h0"]],
+    ["sd:DO",  "esp:RX",   "green",  ["h0"]],
+    ["sd:SCK", "esp:TX",   "green",  ["h0"]]
   ],
   "dependencies": {}
 }
