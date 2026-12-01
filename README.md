@@ -10,6 +10,19 @@ No hardware needed — click the link, hit **Run**, and the smartwatch boots ins
 
 ---
 
+## 📸 Screenshots (Live on Velxio)
+
+### Full Circuit & Watch Home (`SD:OK`)
+![ESP32-C3 Smartwatch Circuit and Home Screen on Velxio](images/velxio-circuit-home.png)
+
+### MicroSD Card Storage (`MOUNTED`)
+![MicroSD Card Storage Screen on Velxio](images/velxio-sd-storage.png)
+
+### Snake Mini Game
+![Snake Game on Velxio OLED](images/velxio-snake-game.png)
+
+---
+
 ## What's New in v2.0
 
 - 💾 **MicroSD Card Storage (SPI)**: Formatted storage screen showing Total, Used, and Free space with usage bar. Auto-logs gameplay events, high scores, and boot times to `/watch_log.txt`.
